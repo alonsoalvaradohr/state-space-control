@@ -1,0 +1,113 @@
+\documentclass[tikz,border=8mm]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+\definecolor{inputblue}{HTML}{2C6E9B}
+\definecolor{stategreen}{HTML}{21806A}
+\definecolor{matrixfill}{HTML}{EAF2F8}
+\definecolor{sumfill}{HTML}{FFF3D6}
+\definecolor{panelbg}{HTML}{F5F7FA}
+
+\tikzset{
+  signal/.style={-{Stealth[length=2.4mm,width=1.7mm]},line width=0.85pt},
+  guide/.style={line width=0.85pt},
+  matrix/.style={draw=black!75,rounded corners=1.5mm,fill=matrixfill,
+    minimum width=19mm,minimum height=11mm,align=center,line width=0.8pt},
+  integrator/.style={draw=black!75,rounded corners=1.5mm,fill=white,
+    minimum width=21mm,minimum height=15mm,align=center,line width=0.8pt},
+  summer/.style={draw=black!80,circle,fill=sumfill,minimum size=9mm,
+    inner sep=0pt,line width=0.8pt},
+  junction/.style={circle,fill=black,inner sep=0pt,minimum size=1.5mm},
+  portlabel/.style={font=\small,fill=white,inner sep=1.2pt},
+  dimlabel/.style={font=\scriptsize,text=black!70,fill=white,inner sep=1pt},
+  signalname/.style={font=\small\bfseries,fill=white,inner sep=1.4pt},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]
+
+% Entrada u y derivaciones explícitas hacia B y D.
+\coordinate (uport) at (-1.1,0);
+\draw[signal,inputblue] (uport) -- (0,0);
+\node[signalname,text=inputblue,anchor=south west] at (-1.1,0.10) {$u\in\mathbb{R}^{m}$};
+\draw[guide,inputblue] (0,0) -- (0,-4.0);
+\node[junction] at (0,0) {};
+\node[junction] at (0,-2.2) {};
+\node[junction] at (0,-4.0) {};
+\draw[signal,inputblue] (0,-2.2) -- (2.55,-2.2);
+\draw[signal,inputblue] (0,-4.0) -- (9.25,-4.0);
+\draw[signal,inputblue] (0,0.0) -- (0,-1.25);
+\draw[signal,inputblue] (0,-2.45) -- (0,-3.75);
+
+% Matriz B y su contribución al sumador de estado.
+\node[matrix] (B) at (3.5,-2.2) {\Large $B$\\[-1pt]\scriptsize $n\times m$};
+\draw[signal,inputblue] (B.east) -- (4.6,-2.2);
+  \node[signalname,text=inputblue,anchor=west] at (4.78,-1.28) {$Bu\in\mathbb{R}^{n}$};
+
+% Sumador de la ecuación de estado: entradas Ax y Bu separadas.
+\node[summer] (sumstate) at (5,0) {};
+\node[font=\small\bfseries] at (4.87,0.14) {$+$};
+\node[font=\small\bfseries] at (5.13,-0.14) {$+$};
+\draw[signal,inputblue] (4.6,-2.2) -- (4.6,-0.62) -- (5,-0.62) -- (sumstate.south);
+\node[signalname,font=\scriptsize\bfseries,anchor=south] at (6.0,0.08) {$\dot{x}\in\mathbb{R}^{n}$};
+
+% Banco de n integradores y estado x.
+\node[integrator] (INT) at (7.8,0) {$\dfrac{1}{s}$\\[-1pt]\scriptsize $n$ integradores};
+\draw[signal] (sumstate.east) -- (INT.west);
+
+\draw[signal,stategreen] (INT.east) -- (9,0);
+\node[signalname,text=stategreen,anchor=west] at (9.12,0.55) {$x\in\mathbb{R}^{n}$};
+\node[junction,fill=stategreen] at (9,0) {};
+\node[dimlabel,align=center,anchor=north] at (7.8,-0.83) {$x(0)=x_0$\\[-1pt]$x_0\in\mathbb{R}^{n}$};
+
+% Rama de realimentación del estado a A y retorno Ax al sumador.
+\draw[guide,stategreen] (9,0) -- (9,2.55);
+\draw[signal,stategreen] (9,1.55) -- (9,2.55) -- (9.25,2.55);
+\node[portlabel,text=stategreen,anchor=south west] at (9.02,1.5) {$x$};
+\node[matrix] (A) at (10.2,2.55) {\Large $A$\\[-1pt]\scriptsize $n\times n$};
+\draw[signal] (A.east) -- (11.7,2.55);
+\draw[signal] (11.7,2.55) -- (11.7,3.55);
+\draw[signal] (11.7,3.55) -- (5,3.55);
+\draw[signal] (5,3.55) -- (sumstate.north);
+\node[signalname,anchor=south] at (7.5,3.62) {$Ax\in\mathbb{R}^{n}$};
+
+% Rama de salida Cx.
+\node[summer] (sumout) at (14,-1.0) {};
+\draw[guide,stategreen] (9,0) -- (9,-1.0);
+\draw[signal,stategreen] (9,-0.35) -- (9,-1.0) -- (9.25,-1.0);
+\node[portlabel,text=stategreen,anchor=west] at (9.02,-0.35) {$x$};
+\node[matrix] (C) at (10.2,-1.0) {\Large $C$\\[-1pt]\scriptsize $p\times n$};
+ \draw[signal] (C.east) -- (sumout.west);
+\node[signalname,anchor=south] at (12.1,-0.91) {$Cx\in\mathbb{R}^{p}$};
+
+% Rama directa Du.
+\node[matrix] (D) at (10.2,-4.0) {\Large $D$\\[-1pt]\scriptsize $p\times m$};
+ \draw[signal] (D.east) -- (14,-4.0) -- (sumout.south);
+\node[signalname,anchor=north west] at (11.5,-4.05) {$Du\in\mathbb{R}^{p}$};
+
+% Sumador de salida, independiente del sumador de estado.
+\node[font=\small\bfseries] at (13.87,-0.86) {$+$};
+\node[font=\small\bfseries] at (14.13,-1.14) {$+$};
+ \draw[signal] (sumout.east) -- (15.25,-1.0);
+ \node[signalname,anchor=west] at (15.25,-1.0) {$y\in\mathbb{R}^{p}$};
+
+% Recuadro de modelo, dimensiones y criterio general.
+\node[draw=black!55,rounded corners=2mm,fill=panelbg,
+  text width=6.15cm,minimum height=7.6cm,inner sep=4mm,align=left,
+  anchor=north west,line width=0.8pt] at (17.8,3.75) {%
+  {\bfseries\large Modelo LTI continuo}\\[3mm]
+  $\dot{x}=Ax+Bu,\qquad y=Cx+Du$\\[3mm]
+  {\bfseries Dimensiones de señales}\\[1mm]
+  $x,\dot{x},x_0\in\mathbb{R}^{n}$\\
+  $u\in\mathbb{R}^{m},\qquad y\in\mathbb{R}^{p}$\\[2mm]
+  {\bfseries Dimensiones de matrices}\\[1mm]
+  $A\in\mathbb{R}^{n\times n},\quad B\in\mathbb{R}^{n\times m}$\\
+  $C\in\mathbb{R}^{p\times n},\quad D\in\mathbb{R}^{p\times m}$\\[3mm]
+  {\bfseries Criterio general de estabilidad}\\[-1pt]
+  {\bfseries\mbox{continua}}\\[1mm]
+  $\operatorname{Re}\!\left(\lambda_i(A)\right)<0\quad\forall i$\\[1mm]
+  Esta condición caracteriza estabilidad asintótica continua cuando se verifica para todos los autovalores de $A$.\\[1mm]
+  Se requiere una matriz $A$ concreta para evaluar el criterio.};
+
+\end{tikzpicture}
+\end{document}
