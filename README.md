@@ -2,13 +2,32 @@
 
 **Espacio de estados MIMO/SISO · arquitectura universal**
 
-**Estado:** Dossier y lámina SS-01 publicados; revisión final pendiente. · `TATTO-04`
+**Estado:** Dossier completo publicado (24 páginas); revisión final pendiente · `TATTO-04`
 
 [Atlas de ingeniería visual](https://github.com/alonsoalvaradohr/engineering-visual-atlas) · [Objetivo](GOAL.md) · [Plan](PLAN.md)
 
-[![Lámina autónoma SS-01: diagrama universal de espacio de estados](figures/tikz/SS-01/ss01_state_space.png)](figures/tikz/SS-01/ss01_state_space.pdf)
+## Diagrama completo del dossier
 
-[Dossier PDF](main.pdf) · [Lámina SS-01](figures/tikz/SS-01/ss01_state_space.pdf) · [Fuente LaTeX de la lámina](figures/tikz/SS-01/ss01_state_space.tex)
+[![Figura 3.1 del main.pdf: control MIMO/SISO con realimentación de estados estimados, planta física y observador de Luenberger (caso D distinto de cero)](docs/visual/main-p18-figure-3-1.png)](main.pdf#page=18)
+
+**Figura 3.1 · Página 18 de 24.** Ley de control, planta física LTI, observador de Luenberger, dimensiones, matriz aumentada, principio de separación, controlabilidad, observabilidad y gramianos. Es el diagrama del dossier compilado, no la lámina simplificada SS-01.
+
+[Documento completo (PDF)](main.pdf) · [Figura vectorial original](figures/tikz/master_state_space_mimo.pdf) · [Fuente LaTeX](figures/tikz/master_state_space_mimo.tex)
+
+## Validación computacional del dossier
+
+[![Figura 4.1: validación agnóstica MIMO/SISO en seis paneles, incluida planta degenerada](figures/validation_mimo_plants.png)](main.pdf#page=21)
+
+**Figura 4.1 · Página 21 de 24.** Archivo gráfico original incluido por el capítulo 4: tres plantas de seguimiento, convergencia del observador, principio de separación y espectro del gramiano, incluyendo el caso degenerado de la Planta 4. Se reproduce la evidencia publicada, sin ejecutar o alterar las simulaciones.
+
+[Fuente capítulo 4](chapters/04_computational_validation_body.tex) · [Abrir evidencia en el PDF](main.pdf#page=21)
+
+<details>
+<summary>Procedencia de la vista previa</summary>
+
+Figura 3.1 rasterizada directamente de `main.pdf`, página física 18, con recorte exclusivo de márgenes (260 dpi). PDF original: Git blob `261979cd8e29421777b80bb46b62aa4d265ff180` (SHA-256 `830bac41a24844deccf3a097ba8759323963e5beba2c54fdab268520d1145a78`). La Figura 4.1 utiliza el PNG ya publicado. No se cambiaron diagramas, ecuaciones ni PDF.
+
+</details>
 
 ## 1. Alcance Consolidado
 
@@ -37,14 +56,14 @@ Dossier técnico autocontenido en LuaLaTeX (`main.pdf`) que formaliza la arquite
 └── attachments/       # Directorio reservado para consolidados adicionales
 ```
 
-## Reproducir la lámina SS-01
+## Reproducción del dossier y figura maestra
 
 ```bash
-cd figures/tikz/SS-01
-lualatex -interaction=nonstopmode -halt-on-error ss01_state_space.tex
+lualatex -interaction=nonstopmode -halt-on-error main.tex
+lualatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Para el dossier, compilar `main.tex` desde la raíz y seguir las instrucciones de [PLAN.md](PLAN.md) y de los modelos.
+La fuente vectorial original se encuentra en [master_state_space_mimo.tex](figures/tikz/master_state_space_mimo.tex); seguir [PLAN.md](PLAN.md) para validaciones y modelos.
 
 ---
 
