@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite this repository and the specific commit or release used."
+title: "State-Space Control"
+authors:
+  - family-names: "Alvarado Hernández"
+    given-names: "Alonso"
+repository-code: "https://github.com/alonsoalvaradohr/state-space-control"
+type: software
