@@ -1,10 +1,14 @@
-# Proyecto 04: Diagrama Universal de Espacio de Estados (MIMO/SISO)
+# State-Space Control
 
-**Dominio:** Ingeniería de Control Moderna  
-**Estado:** IMPLEMENTADO — LISTO PARA RE-AUDITORÍA Y APROBACIÓN HITL  
-**Gobernanza Raíz:** [../README.md](../README.md) | [../GOAL.md](../GOAL.md) | [../AGENTS.md](../AGENTS.md) | [../PLAN.md](../PLAN.md)
+**Espacio de estados MIMO/SISO · arquitectura universal**
 
----
+**Estado:** Dossier y lámina SS-01 publicados; revisión final pendiente. · `TATTO-04`
+
+[Atlas de ingeniería visual](https://github.com/alonsoalvaradohr/engineering-visual-atlas) · [Objetivo](GOAL.md) · [Plan](PLAN.md)
+
+[![Lámina autónoma SS-01: diagrama universal de espacio de estados](figures/tikz/SS-01/ss01_state_space.png)](figures/tikz/SS-01/ss01_state_space.pdf)
+
+[Dossier PDF](main.pdf) · [Lámina SS-01](figures/tikz/SS-01/ss01_state_space.pdf) · [Fuente LaTeX de la lámina](figures/tikz/SS-01/ss01_state_space.tex)
 
 ## 1. Alcance Consolidado
 
@@ -32,3 +36,16 @@ Dossier técnico autocontenido en LuaLaTeX (`main.pdf`) que formaliza la arquite
 ├── simulations/       # Motores ejecutables y métricas JSON (python, matlab)
 └── attachments/       # Directorio reservado para consolidados adicionales
 ```
+
+## Reproducir la lámina SS-01
+
+```bash
+cd figures/tikz/SS-01
+lualatex -interaction=nonstopmode -halt-on-error ss01_state_space.tex
+```
+
+Para el dossier, compilar `main.tex` desde la raíz y seguir las instrucciones de [PLAN.md](PLAN.md) y de los modelos.
+
+---
+
+**Licencia:** [licencia publicada del Atlas (CERN-OHL-S-2.0)](https://github.com/alonsoalvaradohr/engineering-visual-atlas/blob/main/LICENSE). Este repositorio independiente no incorpora actualmente un archivo `LICENSE` propio; el enlace no amplía por sí mismo los permisos de reutilización.
